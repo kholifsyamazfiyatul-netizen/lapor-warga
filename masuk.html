@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk - LaporWarga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="masuk.css">
+  <style>
+        :root {
+    --latar: #ebe9f8;
+    --ungu-tua: #24195f;
+    --pink: #ec90e1;
+    }
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    /* Kartu diletakkan di tengah layar */
+    body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 107px 20px;
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--latar);
+    overflow-x: hidden;
+    }
+
+    .logo {
+    position: absolute;
+    top: 38px;
+    left: 79px;
+    width: 268px;
+    }
+
+    /* Hiasan ada di belakang konten */
+    /* Pembungkus: menempel di pojok layar, di belakang konten */
+    .hiasan {
+      position: fixed;
+      z-index: -1;
+    }
+    .hiasan.kanan { top: 0;    right: 0; width: 25vw; }
+    .hiasan.kiri  { bottom: 0; left: 0;  width: 34vw; }
+
+    /* Semua lapisan menempel ke sudut yang sama, jadi otomatis bertumpuk */
+    .hiasan img {
+      position: absolute;
+    }
+    .kanan img { top: 0;    right: 0; }
+    .kiri img  { bottom: 0; left: 0;  }
+
+    .hiasan.kanan { width: 3 00px; }
+    .hiasan.kiri  { width: 180px; }
+    .kartu {
+    width: 100%;
+    max-width: 621px;
+    padding: 85px 127px;
+    border-radius: 50px;
+    background: var(--latar);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+    font-size: 46px;
+    color: var(--ungu-tua);
+    margin-bottom: 21px;
+    }
+
+    .keterangan {
+    font-size: 17px;
+    font-weight: 500;
+    color: #524682;
+    margin-bottom: 50px;
+    }
+
+    /* ===== Form ===== */
+    label,
+    input {
+    display: block;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 16px;
+    }
+
+    label {
+    color: #333;
+    margin-bottom: 4px;
+    }
+
+    input {
+    width: 100%;
+    height: 41px;
+    padding: 0 16px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input::placeholder { color: #bbb; }
+
+    button {
+    width: 100%;
+    height: 48px;
+    margin-top: 43px;
+    border: none;
+    border-radius: 18px;
+    background: var(--pink);
+    color: white;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    }
+
+    button:hover { background: #e275d5; }
+
+    input:focus-visible,
+    button:focus-visible {
+    outline: 2px solid var(--ungu-tua);
+    }
+
+    .daftar {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 14px;
+    color: #a09cae;
+    }
+
+    .daftar a {
+    color: var(--ungu-tua);
+    font-weight: 500;
+    text-decoration: none;
+    }
+
+    /* ===== Tampilan HP ===== */
+    @media (max-width: 700px) {
+    body   { padding-top: 120px; padding-bottom: 40px; }
+    .logo  { top: 30px; left: 20px; width: 220px; }
+    .kartu { padding: 48px 28px; border-radius: 36px; }
+    .atas  { width: 130px; }
+    .bawah { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hiasan pojok kanan atas: tulis dari yang paling BELAKANG -->
+<div class="hiasan kanan">
+  <img src="lapisan1.png" alt="" style="width: 90%;">  <!-- belakang (ungu muda) -->
+  <img src="lapisan2.png" alt="" style="width: 100%;"> <!-- depan (ungu tua) -->
+  <img src="daun.png"     alt="" style="width: 55%;">  <!-- paling depan (daun) -->
+</div>
+
+<!-- Hiasan pojok kiri bawah -->
+<div class="hiasan kiri">
+  <img src="lapisan3.png" alt="" style="width: 100%;">
+  <img src="lapisan4.png" alt="" style="width: 70%;">
+</div>
+  <a href="index.html">
+    <img class="logo" src="logo.png" alt="LaporWarga, Kanal Aduan">
+  </a>
+
+  <!-- Kotak form -->
+  <main class="kartu">
+    <h1>Masuk</h1>
+    <p class="keterangan">Silahkan masuk untuk melanjutkan.</p>
+
+    <form>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Masukkan alamat email" required>
+
+      <label for="sandi">Sandi</label>
+      <input type="password" id="sandi" name="sandi" placeholder="Buat kata sandi" required>
+
+      <button type="submit">Masuk</button>
+    </form>
+
+    <p class="daftar">Sudah memiliki akun? <a href="daftar.html">Daftar</a></p>
+  </main>
+
+</body>
+</html>
