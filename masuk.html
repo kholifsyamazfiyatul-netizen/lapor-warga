@@ -38,24 +38,7 @@
     width: 268px;
     }
 
-    /* Hiasan ada di belakang konten */
-    /* Pembungkus: menempel di pojok layar, di belakang konten */
-    .hiasan {
-      position: fixed;
-      z-index: -1;
-    }
-    .hiasan.kanan { top: 0;    right: 0; width: 25vw; }
-    .hiasan.kiri  { bottom: 0; left: 0;  width: 34vw; }
 
-    /* Semua lapisan menempel ke sudut yang sama, jadi otomatis bertumpuk */
-    .hiasan img {
-      position: absolute;
-    }
-    .kanan img { top: 0;    right: 0; }
-    .kiri img  { bottom: 0; left: 0;  }
-
-    .hiasan.kanan { width: 3 00px; }
-    .hiasan.kiri  { width: 180px; }
     .kartu {
     width: 100%;
     max-width: 621px;
@@ -150,13 +133,6 @@
 </head>
 <body>
 
-<!-- Hiasan pojok kanan atas: tulis dari yang paling BELAKANG -->
-<div class="hiasan kanan">
-  <img src="lapisan1.png" alt="" style="width: 90%;">  <!-- belakang (ungu muda) -->
-  <img src="lapisan2.png" alt="" style="width: 100%;"> <!-- depan (ungu tua) -->
-  <img src="daun.png"     alt="" style="width: 55%;">  <!-- paling depan (daun) -->
-</div>
-
 <!-- Hiasan pojok kiri bawah -->
 <div class="hiasan kiri">
   <img src="lapisan3.png" alt="" style="width: 100%;">
@@ -178,10 +154,10 @@
       <label for="sandi">Sandi</label>
       <input type="password" id="sandi" name="sandi" placeholder="Buat kata sandi" required>
 
-      <button type="submit">Masuk</button>
+      <button type="submit" href="daftar.html">Masuk</button>
     </form>
 
-    <p class="daftar">Sudah memiliki akun? <a href="daftar.html">Daftar</a></p>
+    <p class="daftar">Belum memiliki akun? <a href="daftar.html">Daftar</a></p>
   </main>
 
 </body>
