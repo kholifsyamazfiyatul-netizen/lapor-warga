@@ -142,14 +142,14 @@
     <h1>Masuk</h1>
     <p class="keterangan">Silahkan masuk untuk melanjutkan.</p>
 
-    <form>
+    <form onsubmit="event.preventDefault(); window.location.href='aduan.html'" > 
       <label for="email">Email</label>
       <input type="email" id="email" name="email" placeholder="Masukkan alamat email" required>
 
       <label for="sandi">Sandi</label>
       <input type="password" id="sandi" name="sandi" placeholder="Buat kata sandi" required>
 
-      <button type="submit" onclick="window.location.href='aduan.html'">Masuk</button>
+      <button type="submit">Masuk</button>
     </form>
 
     <p class="daftar">Sudah memiliki akun? <a href="masuk.html">Masuk</a></p>
