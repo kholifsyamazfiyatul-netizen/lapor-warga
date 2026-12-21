@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Aduan - LaporWarga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <!-- aduan.css dipakai ulang untuk navigasi, judul, dan footer -->
+  <link rel="stylesheet" href="aduan.css">
+  <link rel="stylesheet" href="lacak.css">
+  <style>
+        /* Khusus halaman Lacak Aduan (navigasi, judul, footer dari aduan.css) */
+
+    .lacak {
+    max-width: 760px;
+    min-height: 460px;
+    text-align: center;
+    }
+    .lacak .judul { margin-bottom: 28px; }
+
+    .subjudul {
+    margin-bottom: 40px;
+    font-size: 19px;
+    color: #524682;
+    }
+
+    /* Kolom kode dan tombol berdampingan */
+    .form-lacak {
+    display: flex;
+    gap: 12px;
+    }
+
+    .form-lacak input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 24px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    font: inherit;
+    font-size: 17px;
+    letter-spacing: .5px;
+    color: var(--ungu-tua);
+    }
+    .form-lacak input::placeholder { color: #757575; }
+    .form-lacak input:focus { outline: none; border-color: var(--ungu-tua); }
+
+    /* Tombol: pink dengan teks ungu tua agar jelas terbaca */
+    .form-lacak .tombol {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 30px;
+    border-radius: 999px;
+    color: var(--ungu-tua);
+    font-weight: 600;
+    }
+    .form-lacak .tombol:hover { background: #e275d5; }
+
+    .petunjuk {
+    margin-top: 24px;
+    line-height: 1.7;
+    color: #524682;
+    }
+    .petunjuk b { color: var(--ungu-tua); letter-spacing: .5px; }
+
+    /* Kotak hasil pencarian */
+    .hasil {
+    margin-top: 32px;
+    padding: 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .15);
+    text-align: left;
+    }
+
+    footer { margin-top: 60px; }
+    .email { color: #b8359f; }
+
+    /* ===== Layar kecil ===== */
+    @media (max-width: 600px) {
+    .form-lacak { flex-direction: column; }
+    .form-lacak .tombol { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGASI -->
+  <header class="navbar">
+    <a href="beranda.html"><img class="logo" src="logo.png" alt="LaporWarga"></a>
+    <nav>
+      <a href="beranda.html">Beranda</a>
+      <a href="aduan.html">Buat Aduan</a>
+      <a href="lacak.html" class="aktif">Lacak Aduan</a>
+    </nav>
+    <a href="#" class="akun">👤 Akun ⌄</a>
+  </header>
+
+  <!-- ISI HALAMAN -->
+  <main class="lacak">
+    <h1 class="judul">Lacak Aduan</h1>
+    <p class="subjudul">Masukkan kode aduan untuk melihat status dan perkembangannya.</p>
+
+    <form id="form-lacak" class="form-lacak">
+      <input type="text" id="kode" name="kode" placeholder="Kode aduan" aria-label="Kode aduan" autocomplete="off" required>
+      <button type="submit" class="tombol">
+        <!-- ikon kaca pembesar -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        Lacak
+      </button>
+    </form>
+
+    <p class="petunjuk">
+      Contoh kode: <b>ADU2612190001</b> &mdash; tercantum pada halaman konfirmasi setelah aduan terkirim, dan pada daftar Aduan Saya bagi warga yang masuk dengan akunnya.
+    </p>
+
+    <!-- Hasil pencarian tampil di sini -->
+    <div id="hasil" class="hasil" hidden></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <img class="logo-besar" src="logo.png" alt="LaporWarga">
+    <div>
+      <h4>Pemerintah Kabupaten Batang</h4>
+      <p>Jl. Raya Kandeman No.4</p>
+      <p><b>Telp.:</b> 0882-0055-16800</p>
+      <p><b>Faks.:</b> 09-8877-8888</p>
+      <p><b>Email :</b> <span class="email">Info.Laporwarga.co</span></p>
+      <img class="sosmed" src="img/sosmed.png" alt="Facebook, X, Instagram, TikTok, YouTube">
+    </div>
+    <div>
+      <h4>LaporWarga!</h4>
+      <p><a href="beranda.html">Beranda</a></p>
+      <p><a href="aduan.html">Buat Aduan</a></p>
+      <p><a href="lacak.html">Lacak Aduan</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("form-lacak");
+    const kode = document.getElementById("kode");
+    const hasil = document.getElementById("hasil");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();                       // cegah halaman memuat ulang
+      const isi = kode.value.trim().toUpperCase();
+
+      // SEMENTARA: nanti diganti dengan permintaan ke database
+      hasil.hidden = false;
+      hasil.textContent = "Mencari aduan dengan kode " + isi + " ...";
+    });
+  </script>
+</body>
+</html>

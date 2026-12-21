@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanal Aduan - LaporWarga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <!-- aduan.css dipakai ulang untuk navigasi, judul, dan footer -->
+  <link rel="stylesheet" href="aduan.css">
+  <link rel="stylesheet" href="kanal.css">
+  <style>
+    /* Khusus halaman Kanal Aduan (navigasi, judul, footer dari aduan.css) */
+
+main { padding-bottom: 130px; }
+footer { background: #f4f4f4; }
+
+/* Daftar kartu bertumpuk ke bawah */
+.daftar-kanal {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== Satu baris kanal ===== */
+.kanal {
+  display: flex;        /* label di kiri, isi di kanan */
+  align-items: center;
+  position: relative;
+  color: var(--warna);  /* warna teks isi mengikuti --warna */
+}
+
+/* Kotak berwarna berisi nomor dan nama kanal */
+.label {
+  position: relative;
+  z-index: 1;                       /* di atas kotak putih */
+  flex: 0 0 420px;
+  min-height: 190px;
+  padding: 20px 175px 20px 20px;    /* ruang kanan untuk lingkaran */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--warna);
+  border-radius: 60px 95px 95px 0;
+  color: white;
+  text-align: center;
+}
+.label b    { font-size: 72px; line-height: 1; }
+.label span { font-size: 22px; margin-top: 8px; }
+
+/* Ekor melengkung di bawah kiri kotak berwarna */
+.label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 60px;
+  height: 48px;
+  background: radial-gradient(circle at 100% 100%, transparent 59px, var(--warna) 60px);
+}
+
+/* Cincin putih di ujung kotak berwarna */
+.label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  width: 126px;
+  height: 126px;
+  transform: translateY(-50%);
+  border: 22px solid white;
+  border-radius: 50%;
+}
+
+/* Kotak putih berisi keterangan */
+.isi {
+  position: relative;
+  flex: 1;
+  margin-left: -95px;               /* menyelip di bawah kotak berwarna */
+  padding: 40px 60px 40px 150px;
+  background: white;
+  border-radius: 95px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+/* Lingkaran samar di belakang cincin */
+.isi::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  width: 126px;
+  height: 126px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #e8e5f6;
+}
+
+/* ===== Baris genap: dibalik (label di kanan) ===== */
+.kanal:nth-child(even) { flex-direction: row-reverse; }
+
+.kanal:nth-child(even) .label {
+  padding: 20px 20px 20px 175px;
+  border-radius: 95px 60px 0 95px;
+}
+.kanal:nth-child(even) .label::after {
+  left: auto;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent 59px, var(--warna) 60px);
+}
+.kanal:nth-child(even) .label::before { right: auto; left: 28px; }
+
+.kanal:nth-child(even) .isi {
+  margin-left: 0;
+  margin-right: -95px;
+  padding: 40px 150px 40px 60px;
+}
+.kanal:nth-child(even) .isi::before { left: auto; right: 52px; }
+
+/* ===== Layar kecil: tumpuk ke bawah, tanpa hiasan ===== */
+@media (max-width: 800px) {
+  .kanal, .kanal:nth-child(even) { flex-direction: column; align-items: stretch; }
+  .label, .kanal:nth-child(even) .label {
+    flex: none;
+    min-height: 0;
+    padding: 24px;
+    border-radius: 40px 40px 0 0;
+  }
+  .label::before, .label::after, .isi::before { display: none; }
+  .isi, .kanal:nth-child(even) .isi {
+    margin: 0;
+    padding: 28px;
+    border-radius: 0 0 40px 40px;
+    font-size: 17px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGASI -->
+  <header class="navbar">
+    <a href="index.html"><img class="logo" src="img/logo.png" alt="LaporWarga"></a>
+    <nav>
+      <a href="aduan.html">Buat Aduan</a>
+      <a href="#">Lacak Aduan</a>
+      <a href="kanal.html" class="aktif">Kanal Aduan</a>
+    </nav>
+    <a href="#" class="akun">👤 Akun ⌄</a>
+  </header>
+
+  <!-- 2. DAFTAR KANAL -->
+  <main>
+    <h1 class="judul">Kanal Aduan</h1>
+
+    <div class="daftar-kanal">
+
+      <!-- Satu kanal = satu .kanal. Warna diatur lewat --warna -->
+      <section class="kanal" style="--warna: #506bd2;">
+        <div class="label"><b>01</b><span>Website<br>LaporWarga</span></div>
+        <p class="isi">Website yang didedikasikan khusus untuk integrasi seluruh kanal aduan yang tersedia.</p>
+      </section>
+
+      <section class="kanal" style="--warna: #1740d6;">
+        <div class="label"><b>02</b><span>Sosial Media</span></div>
+        <p class="isi">Laporan dari sosial media resmi Pemerintah Kabupaten Batang, baik melalui postingan, komentar, direct message, maupun mention.<br>WhatsApp : 0882-0055-16800<br>Instagram : @LaporWarga.co</p>
+      </section>
+
+      <section class="kanal" style="--warna: #ec5ab4;">
+        <div class="label"><b>03</b><span>Call Center 112</span></div>
+        <p class="isi">Call Center 112 tidak hanya digunakan untuk keadaan darurat, dapat juga digunakan untuk melakukan pengaduan jika terdapat hal-hal yang perlu dilaporkan.</p>
+      </section>
+
+      <section class="kanal" style="--warna: #ff8fc3;">
+        <div class="label"><b>04</b><span>LaporWarga</span></div>
+        <p class="isi">LaporWarga adalah portal laporan pengaduan online Provinsi Jawa Tengah, merupakan wujud nyata dari keinginan pemerintah untuk mengakomodasi aspirasi warga masyarakat se-Jawa Tengah.</p>
+      </section>
+
+      <section class="kanal" style="--warna: #c274b3;">
+        <div class="label"><b>05</b><span>SP4N-Lapor</span></div>
+        <p class="isi">Sistem Pengelolaan Pengaduan Pelayanan Publik Nasional - Layanan Aspirasi dan Pengaduan Online Rakyat, dikelola oleh Kementerian PAN-RB yang mana menerima segala aspirasi dan pengaduan secara nasional.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 3. FOOTER -->
+  <footer>
+    <img class="logo-besar" src="img/logo.png" alt="LaporWarga">
+    <div>
+      <h4>Pemerintah Kabupaten Batang</h4>
+      <p>Jl. Raya Kandeman No.4</p>
+      <p><b>Telp.:</b> 0882-0055-16800</p>
+      <p><b>Faks.:</b> 09-8877-8888</p>
+      <p><b>Email :</b> <span class="email">Info.Laporwarga.co</span></p>
+      <img class="sosmed" src="img/sosmed.png" alt="Facebook, X, Instagram, TikTok, YouTube">
+    </div>
+    <div>
+      <h4>LaporWarga!</h4>
+      <p><a href="aduan.html">Buat Aduan</a></p>
+      <p><a href="#">Lacak Aduan</a></p>
+      <p><a href="kanal.html">Kanal Aduan</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

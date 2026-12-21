@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Aduan - LaporWarga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="aduan.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGASI -->
+  <header class="navbar">
+    <a href="index.html"><img class="logo" src="logo.png" alt="LaporWarga"></a>
+    <nav>
+      <a href="aduan.html" class="aktif">Beranda</a>
+      <a href="">Buat Aduan</a>
+      <a href="#">Lacak Aduan</a>   
+      <a href="#">Kanal Aduan</a>
+    </nav>
+    <a href="#" class="akun">👤 Akun ⌄</a>
+  </header>
+
+      <!-- 1. PEMBUKA -->
+  <section class="pembuka">
+    <div class="kotak-pembuka">
+      <p class="label-kecil">Pemerintah Kabupaten Batang</p>
+
+      <!-- Setiap .slide = satu tampilan. Yang berkelas "aktif" yang terlihat -->
+      <div class="slides">
+        <div class="slide aktif">
+          <h1>Sampaikan aduan Anda, <span>kami siap menindaklanjuti.</span></h1>
+          <p>Layanan pengaduan resmi untuk warga: tulis, kirim, dan pantau dalam satu tempat.</p>
+        </div>
+        <div class="slide">
+          <h1>Pantau <span>perkembangannya</span> kapan saja.</h1>
+          <p>Setiap aduan memiliki kode aduan. Gunakan kode itu untuk melihat status dan tanggapan petugas.</p>
+        </div>
+        <div class="slide">
+          <h1>Lampirkan <span>foto</span> dan tandai lokasi.</h1>
+          <p>Bantu petugas memahami masalah lewat bukti pendukung dan titik lokasi yang jelas.</p>
+        </div>
+      </div>
+
+      <!-- Titik penanda slide -->
+      <div class="titik">
+        <button type="button" class="aktif" aria-label="Slide 1"></button>
+        <button type="button" aria-label="Slide 2"></button>
+        <button type="button" aria-label="Slide 3"></button>
+      </div>
+    </div>
+
+    <a href="aduan.html" class="tombol tombol-utama">Buat Aduan &rarr;</a>
+  </section>
+
+  <!-- 2. FORM ADUAN -->
+  <main>
+    <h1 class="judul">Buat Aduan</h1>
+
+    <form>
+      <div class="dua-kolom">
+        <div>
+          <label for="kategori">Kategori</label>
+          <div class="isian">
+            <span>☰</span>
+            <select id="kategori" required>
+              <option value="">Pilih ketegori aduan</option>
+              <option>Infrastruktur</option>
+              <option>Kebersihan</option>
+              <option>Pelayanan Publik</option>
+            </select>
+          </div>
+
+          <label for="deskripsi">Deskripsi</label>
+          <div class="isian">
+            <span>📄</span>
+            <textarea id="deskripsi" rows="9" placeholder="Ceritakan permasalahan Anda dengan lengkap dan detail" required></textarea>
+          </div>
+
+          <label for="lokasi">Titik Lokasi</label>
+          <div class="baris-lokasi">
+            <div class="isian">
+              <span>📍</span>
+              <input id="lokasi" type="text" value="0 titik lokasi dipilih" readonly>
+            </div>
+            <button type="button" class="tombol">🗺 Buka Peta</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="berkas">Lampiran pendukung <em>(opsional)</em></label>
+          <p class="info">Jumlah maksimal <b>5 berkas</b>. Jenis berkas yang diterima : <b>Gambar (png, jpg, jpeg, webp), Video (mp4), Dokumen (pdf)</b>. Ukuran maksimal masing-masing berkas <b>10 MB</b>.</p>
+          <div class="kotak-unggah">
+            <div class="area">
+              <p id="teks-berkas">Tarik dan lepaskan berkas disini ...<br>(atau klik untuk memilih berkas)</p>
+              <input id="berkas" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.mp4,.pdf">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="tombol kirim">➤ Kirim Aduan</button>
+    </form>
+  </main>
+
+  <!-- 3. MEKANISME -->
+  <section class="mekanisme">
+    <h2 class="judul">Mekanisme Lapor Warga</h2>
+    <ol>
+      <li class="aktif"><h3>Buat Akun</h3><p>Sebelum dapat mengirim aduan, Anda harus memiliki akun dan login terlebih dahulu.</p></li>
+      <li><h3>Tulis Aduan</h3><p>Tulis aduan dengan jelas dan lengkap menggunakan bahasa yang sopan.</p></li>
+      <li><h3>Mendapat Kode Aduan</h3><p>Tulis aduan dengan jelas dan lengkap menggunakan bahasa yang sopan.</p></li>
+      <li><h3>Verifikasi</h3><p>Petugas kami akan melakukan verifikasi aduan Anda.</p></li>
+      <li><h3>Tindak Lanjut</h3><p>Tulis aduan dengan jelas dan lengkap menggunakan bahasa yang sopan.</p></li>
+      <li><h3>Selesai</h3><p>Petugas telah menindaklanjuti dan menyatakan bahwa aduan Anda selesai ditangani.</p></li>
+    </ol>
+  </section>
+
+    <!-- 4. KANAL ADUAN -->
+  <section class="bagian" id="kanal">
+    <h2 class="judul">Kanal Aduan</h2>
+    <p class="pengantar">Selain lewat website, aduan juga dapat disampaikan melalui kanal berikut.</p>
+
+    <!-- Warna tiap kotak diatur lewat --warna -->
+    <div class="kotak-daftar">
+      <div class="kotak kanal" style="--warna: #506bd2;">
+        <h3>Website LaporWarga</h3>
+        <p>Website yang didedikasikan khusus untuk integrasi seluruh kanal aduan yang tersedia.</p>
+      </div>
+      <div class="kotak kanal" style="--warna: #1740d6;">
+        <h3>Sosial Media</h3>
+        <p>Laporan dari sosial media resmi Pemerintah Kabupaten Batang, baik melalui postingan, komentar, direct message, maupun mention.<br><b>WhatsApp:</b> 0882-0055-16800<br><b>Instagram:</b> @LaporWarga.co</p>
+      </div>
+      <div class="kotak kanal" style="--warna: #c2409f;">
+        <h3>Call Center 112</h3>
+        <p>Tidak hanya untuk keadaan darurat, dapat juga digunakan untuk melakukan pengaduan jika terdapat hal-hal yang perlu dilaporkan.</p>
+      </div>
+      <div class="kotak kanal" style="--warna: #7b4fc4;">
+        <h3>LaporWarga</h3>
+        <p>Portal laporan pengaduan online Provinsi Jawa Tengah, wujud nyata keinginan pemerintah untuk mengakomodasi aspirasi warga masyarakat se-Jawa Tengah.</p>
+      </div>
+      <div class="kotak kanal" style="--warna: #a0488f;">
+        <h3>SP4N-Lapor</h3>
+        <p>Sistem Pengelolaan Pengaduan Pelayanan Publik Nasional, dikelola oleh Kementerian PAN-RB, menerima segala aspirasi dan pengaduan secara nasional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOOTER -->
+  <footer>
+    <img class="logo-besar" src="logo.png" alt="LaporWarga">
+    <div>
+      <h4>Pemerintah Kabupaten Batang</h4>
+      <p>Jl. Raya Kandeman No.4</p>
+      <p><b>Telp.:</b> 0882-0055-16800</p>
+      <p><b>Faks.:</b> 09-8877-8888</p>
+      <p><b>Email :</b> <span class="email">Info.Laporwarga.co</span></p>
+      <img class="sosmed" src="img/sosmed.png" alt="Facebook, X, Instagram, TikTok, YouTube">
+    </div>
+    <div>
+      <h4>LaporWarga!</h4>
+      <p><a href="aduan.html">Buat Aduan</a></p>
+      <p><a href="#">Lacak Aduan</a></p>
+      <p><a href="#">Kanal Aduan</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Menampilkan nama berkas dan memeriksa batasnya
+    const berkas = document.getElementById("berkas");
+    const teks = document.getElementById("teks-berkas");
+    const teksAwal = teks.innerHTML;
+
+    berkas.addEventListener("change", function () {
+      const daftar = Array.from(berkas.files);
+      const terlaluBesar = daftar.some(f => f.size > 10 * 1024 * 1024);
+
+      if (daftar.length > 5 || terlaluBesar) {
+        alert("Maksimal 5 berkas, masing-masing 10 MB.");
+        berkas.value = "";
+        teks.innerHTML = teksAwal;
+      } else if (daftar.length === 0) {
+        teks.innerHTML = teksAwal;
+      } else {
+        teks.textContent = daftar.map(f => f.name).join(", ");
+      }
+    });
+  </script>
+</body>
+</html>
